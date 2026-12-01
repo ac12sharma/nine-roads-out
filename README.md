@@ -1,20 +1,20 @@
 # Nine Roads Out
 
-<!-- CI badge: replace OWNER/REPO with the GitHub repository once it exists, then uncomment.
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
--->
+[![CI](https://github.com/ac12sharma/nine-roads-out/actions/workflows/ci.yml/badge.svg)](https://github.com/ac12sharma/nine-roads-out/actions/workflows/ci.yml)
 
 The most beautiful day drives from Dublin, as a fast static website that is ready for ads and affiliate links.
 
-- 24 pages: home, nine drive pages, four theme pages (coastal, mountain, historic and short drives), a car hire guide, a no-car guide, Your Ireland, a driving guide, About, Advertise, Contact, Privacy and cookies, Terms, and a 404 page.
+- 29 pages: home, nine drive pages, four theme pages (coastal, mountain, historic and short drives), five long-form guides (the Newgrange solstice, the best time of year for each drive, and walks at Glendalough, Loughcrew and Hook Head), a car hire guide, a no-car guide, Your Ireland, a driving guide, About, Advertise, Contact, Privacy and cookies, Terms, and a 404 page.
 - A trip planner chat on every page ("Where do you want to go?") that suggests drives by scenery, drive time or place, and finds places to eat by type and cuisine. It runs in the visitor's browser from the site's own data, so it costs nothing to run. You can optionally let it pass harder questions to Claude.
 - Places to eat on every drive (30 cafés, pubs, restaurants and fine dining rooms), with filters for type and cuisine.
 - Traveller levels: visitors tick off drives and tap counties on a map of Ireland to see what percentage of the Republic's 26 counties they've driven, and whether they're a Level 1, 2 or 3 traveller. Progress is saved only in their own browser, and results can be shared.
 - Every page is plain HTML generated at build time, so it loads fast, ranks well and works without JavaScript.
-- Search-ready: unique titles and descriptions, canonical links, share cards (Open Graph images) for every drive, structured data (TouristTrip, ItemList, BreadcrumbList, Article), `sitemap.xml` and `robots.txt`.
+- Search-ready: unique titles of 70 characters or fewer, descriptions, canonical links, share cards (Open Graph images) for every drive, structured data (TouristTrip, ItemList, BreadcrumbList, Article, FAQPage) checked against the schema.org vocabulary, `sitemap.xml` and `robots.txt`.
 - Money-ready: reserved ad spaces that switch on when you add your Google AdSense ID; a "Plan this trip" box on every drive with car hire, stays and tour links; a car hire guide and a no-car guide written for people ready to book; labelled featured listings you can sell to local businesses; and a newsletter sign-up that switches on when you connect a provider.
-- A printable route card for every drive, and a ready-made gallery for your own photos.
-- GDPR-friendly by default: fonts, images and scripts are self-hosted, analytics is cookieless, and ad consent is handled by Google's own certified consent message.
+- A printable route card and a GPX file of verified stops for every drive, and photo galleries: 12 credited Wikimedia Commons photos so far, ready for your own.
+- Fact-checked: every drive's practical details are checked against official sources, with the date shown on the page ([docs/fact-check.md](docs/fact-check.md)).
+- GDPR-friendly by default: fonts, images and scripts are self-hosted, analytics is cookieless, and ad consent is handled by Google's own certified consent message. The Privacy page is generated from the config, so it describes only what's switched on.
+- Tested: 90 tests, including a 124-question trip planner evaluation (121 correct); type-checked with `tsc`; HTML validated; 0 axe-core WCAG 2.2 AA issues across 90 page views. On GitHub's CI runners, Lighthouse mobile performance is 92 on the home page and 97 to 99 on the other key pages, with 100 for accessibility, best practices and SEO ([docs/metrics.md](docs/metrics.md)).
 
 ## Commands
 
@@ -68,8 +68,6 @@ Results and history are in [docs/metrics.md](docs/metrics.md) and [docs/accessib
 The site is hosted on Cloudflare Pages, built from GitHub, so every push to `main` redeploys it. Pages Functions (click events, AI answers) need the Git integration, so don't upload `dist` by hand.
 
 Every step that needs your account or a payment, in order, with the exact click paths and how each is checked: [docs/launch-checklist.md](docs/launch-checklist.md). Cloudflare Pages build settings: framework preset **None**, build command `npm run build`, build output directory `dist`. Node 22 comes from `.nvmrc`.
-
-`netlify.toml` and `vercel.json` set the same build for those hosts, but the site is tested on Cloudflare Pages, and the click events and AI answers only work there.
 
 ## Earning from the site
 
